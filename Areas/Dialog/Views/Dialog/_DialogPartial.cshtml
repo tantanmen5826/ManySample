@@ -1,0 +1,19 @@
+﻿@using ManySample.Areas.Dialog.Models
+@model DialogViewModel
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>コード</th>
+            <th>名称</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.CodeItemList)
+        {
+            <tr style="cursor: pointer;" onclick="selectCode('@item.Code', '@item.Name')">
+                <td>@item.Code</td>
+                <td>@item.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

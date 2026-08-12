@@ -1,0 +1,29 @@
+﻿@using ManySample.Areas.Board.Models
+@model List<PostViewModel>
+@{
+    ViewData["Title"] = "掲示板";
+}
+
+<h1>掲示板</h1>
+
+<p>
+    <a asp-action="Create" asp-controller="Post" asp-area="Board">新規投稿</a>
+</p>
+
+<form asp-action="Delete">
+    <div>
+        <input type="text" id="searchKeyword" placeholder="キーワード" />
+        <button id="btnSearch" type="button">検索</button>
+    </div>
+    <div id="searchResult">
+        @await Html.PartialAsync("_PostListPartial", Model)
+    </div>
+    <div>
+        <button id="buttonDelete" type="submit" class="btn btn-primary" onclick="return confirmDelete()">削除</button>
+    </div>
+</form>
+@section Scripts {
+    @{
+        <script src="~/js/post.js"></script>
+    }
+}

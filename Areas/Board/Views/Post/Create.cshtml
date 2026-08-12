@@ -1,0 +1,30 @@
+﻿@using  ManySample.Areas.Board.Models
+@model PostViewModel
+@{
+    ViewData["Title"] = Model?.Id == 0 ? "新規投稿" : "投稿の編集";
+    var isEdit = Model?.Id != 0;
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" id="CreateForm">
+    <div class="form-group">
+        <label asp-for="Author"></label>
+        <input asp-for="Author" class="form-control" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Message"></label>
+        <textarea asp-for="Message" class="form-control" ></textarea>
+        <span asp-validation-for="Message" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">投稿する</button>
+    <a asp-action="Index">戻る</a>
+    <input type="hidden" asp-for="Id" />
+</form>
+<div id="message"></div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
